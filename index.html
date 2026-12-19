@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="description" content="ACA102 名师启航新生研讨课课件与期末作业资料下载。">
-  <title>名师启航 · 新生研讨课｜课程资料</title>
+  <meta name="description" content="精算学新生研讨课（ACA102-06,07,08）课件与期末作业资料下载。">
+  <title>精算学新生研讨课｜课程资料</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -43,9 +43,10 @@
       line-height: 1.6;
       vertical-align: 1px;
     }
-    .deadline { margin-top: 18px; }
     .submit { margin: 18px 0 8px; font-weight: 600; }
-    .note { color: #57606a; font-size: 14px; }
+    .deadline { margin: 16px 0 0; }
+    .countdown { margin: 4px 0 0; color: #57606a; font-size: 14px; }
+    .countdown strong { color: #24292f; font-weight: 600; }
     hr { margin: 36px 0 16px; border: 0; border-top: 1px solid #d8dee4; }
     footer { color: #6e7781; font-size: 13px; }
     @media (max-width: 520px) {
@@ -58,8 +59,8 @@
 <body>
   <main>
     <header>
-      <h1>名师启航 · 新生研讨课</h1>
-      <p class="meta">ACA102 ｜ 2026—2027 学年第一学期 ｜ 对外经济贸易大学</p>
+      <h1>精算学新生研讨课</h1>
+      <p class="meta">ACA102-06,07,08 ｜ 李政宵，黄一凡</p>
     </header>
 
     <p>本页面提供本课程的四讲课件和期末作业资料，点击链接即可下载或查看。</p>
@@ -76,20 +77,41 @@
 
     <section aria-labelledby="assignment-title">
       <h2 id="assignment-title">期末作业资料</h2>
-      <p>作业主题：保险欺诈案件的特征分析。</p>
       <ul>
         <li><a href="assignment/作业要求.pptx" download>作业要求</a><span class="type">PPTX</span></li>
         <li><a href="assignment/作业数据.xlsx" download>作业数据</a><span class="type">XLSX</span></li>
         <li><a href="assignment/作业示例讲解.html" target="_blank" rel="noopener">作业示例讲解</a><span class="type">HTML</span></li>
         <li><a href="assignment/期末考试论文封面格式模板.doc" download>期末考试论文封面格式模板</a><span class="type">DOC</span></li>
       </ul>
-      <p class="deadline">提交截止时间：<strong>2027年1月10日 23:59（北京时间）</strong>。</p>
       <p class="submit"><a href="https://f.kdocs.cn/g/dVrhI8zL/" target="_blank" rel="noopener noreferrer">前往作业提交页面（WPS）→</a></p>
-      <p class="note">具体要求及文件命名规范请查看《作业要求》。请将报告导出为 PDF，命名为“学号_姓名_保险欺诈分析报告.pdf”后提交。</p>
+      <p class="deadline">提交截止时间：<strong>2027年1月10日 23:59（北京时间）</strong>。</p>
+      <p class="countdown" id="countdown-line">距离截止还有 <strong id="countdown">计算中…</strong></p>
     </section>
 
     <hr>
     <footer>课程资料仅供选课同学学习使用。</footer>
   </main>
+  <script>
+    (function () {
+      var deadline = new Date("2027-01-10T23:59:00+08:00").getTime();
+      var line = document.getElementById("countdown-line");
+      var countdown = document.getElementById("countdown");
+
+      function update() {
+        var remaining = deadline - Date.now();
+        if (remaining <= 0) {
+          line.textContent = "提交已截止。";
+          return;
+        }
+        var days = Math.floor(remaining / 86400000);
+        var hours = Math.floor((remaining % 86400000) / 3600000);
+        var minutes = Math.floor((remaining % 3600000) / 60000);
+        countdown.textContent = days + " 天 " + hours + " 小时 " + minutes + " 分钟";
+      }
+
+      update();
+      setInterval(update, 30000);
+    })();
+  </script>
 </body>
 </html>
